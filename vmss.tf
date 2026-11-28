@@ -15,7 +15,7 @@ resource "azurerm_orchestrated_virtual_machine_scale_set" "game-vmss" {
       admin_username                  = "azureuser"
       admin_ssh_key {
         username   = "azureuser"
-        public_key = file("~/.ssh/id_ed25519.pub")
+        public_key = file("${path.module}/key/id_ed25519.pub")
       }
     }
   }
