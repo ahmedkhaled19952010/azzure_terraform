@@ -19,5 +19,5 @@ resource "azurerm_subnet" "game-subnet" {
   resource_group_name  = azurerm_resource_group.game-rg.name
   name                 = "game-subnet"
   virtual_network_name = azurerm_virtual_network.game-vnet.name
-  address_prefixes     = ["10.0.0.1/24"]
+  address_prefixes     = ["10.0.0.0/24"]
 }
