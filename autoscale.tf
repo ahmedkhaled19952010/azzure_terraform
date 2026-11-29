@@ -12,7 +12,6 @@ resource "azurerm_monitor_autoscale_setting" "autoscale" {
       minimum = 1
       maximum = 2
     }
-    
 
     #Auto scalling rules   
     rule {
