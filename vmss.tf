@@ -3,7 +3,7 @@ resource "azurerm_orchestrated_virtual_machine_scale_set" "game-vmss" {
   name                        = "game-vmss"
   resource_group_name         = azurerm_resource_group.game-rg.name
   location                    = azurerm_resource_group.game-rg.location
-  sku_name                    = "D2als_v7"
+  sku_name                    = "Standard_D2als_v7"
   instances                   = 2
   platform_fault_domain_count = 1     # For zonal deployments, this must be set to 1
   zones                       = ["1"] # Zones required to lookup zone in the startup script
