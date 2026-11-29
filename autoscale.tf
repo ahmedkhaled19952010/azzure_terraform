@@ -8,9 +8,9 @@ resource "azurerm_monitor_autoscale_setting" "autoscale" {
   profile {
     name = "autoscale"
     capacity {
-      default = 2
+      default = 1
       minimum = 1
-      maximum = 5
+      maximum = 2
     }
 
     #Auto scalling rules   

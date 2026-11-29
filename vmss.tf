@@ -4,7 +4,7 @@ resource "azurerm_orchestrated_virtual_machine_scale_set" "game-vmss" {
   resource_group_name         = azurerm_resource_group.game-rg.name
   location                    = azurerm_resource_group.game-rg.location
   sku_name                    = "Standard_D2als_v7"
-  instances                   = 2
+  instances                   = 1
   platform_fault_domain_count = 1     # For zonal deployments, this must be set to 1
   zones                       = ["1"] # Zones required to lookup zone in the startup script
   #script to do updates once VM is boot
@@ -16,6 +16,7 @@ resource "azurerm_orchestrated_virtual_machine_scale_set" "game-vmss" {
       admin_ssh_key {
         username   = "azureuser"
         public_key = file("${path.module}/key/id_ed25519.pub")
+
       }
     }
   }
